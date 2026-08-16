@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse — Trading Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#"><span class="brand-mark">P</span><span>pulse<span class="brand-dot">.</span></span></a>
+        <nav>
+          <a class="nav-item active" href="#scanner"><span>⌁</span> Momentum scanner</a>
+          <a class="nav-item" href="#options"><span>◌</span> Options flow</a>
+          <a class="nav-item" href="#watchlist"><span>☆</span> Watchlist</a>
+          <a class="nav-item" href="#journal"><span>▱</span> Trade journal</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="market-state"><span class="status-dot"></span><div><strong>Market open</strong><small>NSE · Closes in <span id="market-time">04:17:22</span></small></div></div>
+          <button class="account"><span class="avatar">V</span><span>Vinaraj P.<small>Personal workspace</small></span><b>⌄</b></button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div class="crumb"><span>India markets</span><b>/</b><strong>Overview</strong></div>
+          <div class="top-actions"><span class="last-updated"><i></i> Live data <span id="updated-at">just now</span></span><button class="icon-button" aria-label="Notifications">♧</button><button class="connect-button" id="connect-btn">Connect Fyers <span>↗</span></button></div>
+        </header>
+
+        <section class="content">
+          <div class="hero-row">
+            <div><p class="eyebrow">MONDAY, 16 AUGUST</p><h1>Good afternoon, Vinaraj.</h1><p class="hero-copy">A focused view of where attention and positioning are building.</p></div>
+            <div class="index-strip">
+              <div><span>NIFTY 50</span><strong id="nifty">24,681.40</strong><em class="up">+0.72%</em></div>
+              <div><span>BANK NIFTY</span><strong id="bank-nifty">55,841.55</strong><em class="up">+0.48%</em></div>
+              <div><span>INDIA VIX</span><strong>12.84</strong><em class="down">−4.18%</em></div>
+            </div>
+          </div>
+
+          <section id="scanner" class="panel scanner-panel">
+            <div class="panel-heading"><div><p class="eyebrow">EQUITY RADAR</p><h2>Intraday momentum <span class="count-badge">10</span></h2><p>High-conviction names only · ranked by price expansion, relative volume, and trend quality.</p></div><div class="filters"><button class="filter selected">NSE <span>⌄</span></button><button class="filter">All sectors <span>⌄</span></button><button class="filter"><span class="live-dot"></span> Live</button></div></div>
+            <div class="signal-summary">
+              <div><span>Strong momentum</span><strong id="strong-count">04</strong><small>Score 80+</small></div><div><span>Breakout watch</span><strong id="breakout-count">03</strong><small>Within 0.5% of trigger</small></div><div><span>Volume expansion</span><strong id="volume-count">07</strong><small>Above 1.8× average</small></div><div class="scan-note"><span class="spark">⌁</span><p><strong>Scanner rule</strong><br />10 slots maximum. A name leaves when its trend score fades.</p></div>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>#</th><th>Stock</th><th>Last price</th><th>Change</th><th>Relative volume</th><th>Trend</th><th>Set-up</th><th>Signal</th></tr></thead><tbody id="scanner-body"></tbody></table></div>
+            <div class="panel-footer"><span>Signals refresh every 5 seconds during market hours.</span><button id="refresh-stocks">↻ Refresh scanner</button></div>
+          </section>
+
+          <section id="options" class="options-section">
+            <div class="section-intro"><div><p class="eyebrow">DERIVATIVES DESK</p><h2>Options activity map</h2><p>Follow the strikes where price, open interest, Greeks and volume agree.</p></div><div class="underlying-select"><label>Underlying</label><button>NIFTY <span>⌄</span></button></div></div>
+            <div class="options-grid">
+              <article class="panel flow-panel"><div class="flow-top"><div><span class="tag">NIFTY · 28 AUG</span><h3>24,680 <small>+176.05 · +0.72%</small></h3></div><button class="more">•••</button></div><div class="mini-chart" id="price-chart"><svg viewBox="0 0 620 150" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#41d6a4" stop-opacity=".30"/><stop offset="1" stop-color="#41d6a4" stop-opacity="0"/></linearGradient></defs><path class="area" d="M0,126 L25,117 L55,122 L85,102 L112,108 L140,90 L165,96 L190,67 L218,78 L245,63 L275,74 L300,58 L325,64 L350,40 L380,51 L410,36 L440,43 L468,27 L500,42 L530,20 L558,30 L590,12 L620,18 L620,150 L0,150Z"/><path class="line" d="M0,126 L25,117 L55,122 L85,102 L112,108 L140,90 L165,96 L190,67 L218,78 L245,63 L275,74 L300,58 L325,64 L350,40 L380,51 L410,36 L440,43 L468,27 L500,42 L530,20 L558,30 L590,12 L620,18"/></svg><div class="chart-label top">24,700</div><div class="chart-label bottom">24,500</div></div><div class="metric-row"><div><span>Put-call ratio</span><strong>1.18 <em class="up">↑ 0.06</em></strong></div><div><span>Max pain</span><strong>24,600</strong></div><div><span>IV percentile</span><strong>34 <em>Neutral</em></strong></div></div></article>
+              <article class="panel spotlight"><div class="spotlight-title"><div><p class="eyebrow">FLOW SPOTLIGHT</p><h3>Unusual activity</h3></div><span class="pulse-ring"></span></div><div id="spotlight-items"></div><button class="text-button">Open options scanner <span>→</span></button></article>
+            </div>
+
+            <article class="panel chain-panel"><div class="chain-header"><div><h3>Option chain</h3><span class="subtle">NIFTY · 28 Aug 2026 · 12 days to expiry</span></div><div class="chain-controls"><button class="toggle active">OI change</button><button class="toggle">Greeks</button><button class="expiry">28 Aug <span>⌄</span></button></div></div><div class="legend"><span><i class="bull"></i> Bullish build-up</span><span><i class="bear"></i> Bearish build-up</span><span><i class="hot"></i> Rapid change</span><span class="atm">ATM 24,700</span></div><div class="chain-wrap"><table class="chain-table"><thead><tr><th colspan="4" class="call-head">CALLS</th><th class="strike-head">STRIKE</th><th colspan="4" class="put-head">PUTS</th></tr><tr><th>OI</th><th>OI chg</th><th>Vol</th><th>Delta</th><th></th><th>Delta</th><th>Vol</th><th>OI chg</th><th>OI</th></tr></thead><tbody id="chain-body"></tbody></table></div><div class="chain-note">Rapid changes flag a ≥8% OI move or ≥2.5× volume in the latest comparison window. This is a decision aid, not a trading recommendation.</div></article>
+          </section>
+        </section>
+      </main>
+    </div>
+    <div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="modal-close">×</button><span class="tag">FYERS CONNECTION</span><h2>Connect your market feed</h2><p>Fyers authentication must happen through a secure server. Add your app credentials to the server environment, then connect here.</p><ol><li>Create an app in Fyers API Dashboard.</li><li>Set its redirect URI to your dashboard callback.</li><li>Use the server to exchange the auth code and stream quotes.</li></ol><button class="connect-button">Open Fyers dashboard ↗</button></div></div>
+    <script src="app.js"></script>
+  </body>
+</html>
